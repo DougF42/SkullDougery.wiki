@@ -1,5 +1,7 @@
 # MESSAGES
-The program has many individual pieces that have to communicate with each other.
+The program has many individual pieces (DEVICES) that have to communicate with each other. The Message class defines the form of these messages. A message is generated through a 'factory' call to `Message::future_Message(...)`.
+
+The message has a source and destination address (TASK_NAME), identifies the action to be taken (EVENT_*), and two signed integers for passing settings or values as needed.
 
 The Message class is used to create a standardized message that can pass directives and/or information between _drivers_
 (See [DEVICE DRIVER](https://github.com/DougF42/Skull/wiki/DeviceDriver)). The SwitchBoard  class defines a callback which is used to deliver these messages as needed. See the [SwitchBoard](https://github.com/DougF42/SkullDougery/wiki/Switchboard) page for more information

@@ -2,13 +2,13 @@
 This is a generic term for any class that can receive a message. Such a class must inherit the DeviceDef class, and 
 implement an instance of 'callBack'.
 
-### Devices
-The Switchboard only knows a limited number of pre-defined TASK_NAME (i.e.: device types), and it assumes one driver for each type. These are defined in the 'Messsages.h' file as members of the TASK_NAME class enumeration. Currently they consist of:
+### TASK_NAME
+The Switchboard only knows a limited number of pre-defined TASK_NAME (i.e.: device types), and it assumes one 'driver' for each type. These are defined in the 'Messages.h' file as members of the TASK_NAME class enumeration. Currently they consist of:
 
 * WAVEFILE  This is assigned to the task or driver that actually reads the sound file (originally it was a .wav, currently we read .mp3 files).
 * EYES      This destination controls the overall intensity of each eye.
 * JAW       This controls the position of the JAW.
-* NOD       This controls the vertical orientation (nodding) of the skelleton.
+* NOD       This controls the vertical orientation (nodding) of the skeleton.
 * ROTATE    This controls the direction (left to right) the skull is facing.
 * TEST      Used for internal testing only
 * LAST      MUST BE THE LAST ENTRY - this is used to set the size of some internal arrays.

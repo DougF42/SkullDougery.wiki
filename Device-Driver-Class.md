@@ -1,6 +1,6 @@
-### Device Drivers:
-This is a generic term for any class that can receive a message. Such a class must inherit the DeviceDef class, and 
-implement an instance of 'callBack'.
+### DeviceDef class:
+This is a base class for any class that can receive a message from the switchboard. Such a class must inherit the `DeviceDef` class, and 
+implement an instance of `callBack`.
 
 ### TASK_NAME
 The Switchboard only knows a limited number of pre-defined TASK_NAME (i.e.: device types), and it assumes one 'driver' for each type. These are defined in the 'Messages.h' file as members of the TASK_NAME class enumeration. Currently they consist of:

@@ -12,8 +12,8 @@ The Message class is used to generate a message, which can then be sent.
 to its proper destination (i.e.:'device' class). It has the following fields:
 
 ### CONTENT:
-* TASK_NAME **destination**- this is an enum class defined in Message.h. It defines the name of the device that we should deliver this message to.
-* TASK_NAME **response**  - if a response is indicated (e.g.: Rotate - what position are you at?), then this is where the response will be sent.
+* [TASK_NAME](https://github.com/DougF42/SkullDougery/wiki/Device-Drivers#task_name) **destination**- this is an enum class defined in Message.h. It defines the name of the device that we should deliver this message to.
+* [TASK_NAME](https://github.com/DougF42/SkullDougery/wiki/Device-Drivers#task_name) **response**  - if a response is indicated (e.g.: Rotate - what position are you at?), then this is where the response will be sent.
 * int **event** - this defines what we want the device to do. Values less than 10 are reserved for the Sequencer - see Message.h (EVENT_ACTION_* macros). Values above 10 are available to be defined as needed by the driver itself.
 * int **val**  - this is defined by the definition of each specific 'event' (see above).
 * int **rate** - this is defined by the definition of each specific 'event' (see above).

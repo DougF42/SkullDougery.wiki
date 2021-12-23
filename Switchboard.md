@@ -12,7 +12,7 @@ When a [message](https://github.com/DougF42/SkullDougery/wiki/Messages) is sent 
 
 
 
-### FUTURE:
+### FUTURE  DEVELOPMENT:
 1. Study whether or not to use a 'message queue' on send, and deliver messages using a separate switchboard task.
 
 1.  This would isolate the sender and the receiver's task (useful if they are on separate processors) at the cost of delays resulting from the extra context switches.  Possibly this behavior could be determined by the driver when it registers itself?  Also, should we have separate queues per device, or one single queue? If appropriate defaults were used, the current design allows either approach with no changes to existing drivers.

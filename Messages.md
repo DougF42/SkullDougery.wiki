@@ -1,7 +1,8 @@
+# MESSAGES
 The program has many individual pieces that have to communicate with each other.
 
 The Message class is used to create a standardized message that can pass directives and/or information between _drivers_
-(See [DEVICE DRIVER](https://github.com/DougF42/Skull/wiki/DeviceDriver)). The  class is used to deliver these messages as needed.
+(See [DEVICE DRIVER](https://github.com/DougF42/Skull/wiki/DeviceDriver)). The SwitchBoard  class defines a callback which is used to deliver these messages as needed. See the [SwitchBoard](https://github.com/DougF42/SkullDougery/wiki/Switchboard) page for more information
 
 Each message represents an instruction or 'event' that the driver should implement (in some cases, the message
 might only contain status information from the driver that generated it).

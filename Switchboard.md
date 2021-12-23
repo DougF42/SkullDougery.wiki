@@ -5,7 +5,7 @@ The Switchboard class keeps track of what [Device Drivers](https://github.com/Do
 
 When a device driver starts up, it registers itself with the switchboard as handling messages for a given [TASK_NAME](https://github.com/DougF42/SkullDougery/wiki/Device-Drivers#task_name).
 
-LIFETIME OF A MESSAGE:
+### LIFETIME OF A MESSAGE:
 Messages are generated with the `Messages::future_Message`  message factory. This pointer is sent using the `SwitchBoard::snd(msg *ptr)` call. The message **immediately** becomes owned by the SwitchBoard. The sender must **not** reference any part of the message just sent. It will be deleted by the SwitchBoard after being delivered.
 
 When a [message](https://github.com/DougF42/SkullDougery/wiki/Messages) is sent (with `SwitchBoard::snd(msg)`), the destination  [Task Name](https://github.com/DougF42/SkullDougery/wiki/Device-Drivers#task_name) is looked up. If it is currently registered, its callback invoked with the given message. Note this is currently done in the context of the caller - drivers are required to minimize the time in the callback AS IF it were used in an interrupt context (Implementation note: Drivers MUST NOT call the switchboard from an ISR!).  If that 

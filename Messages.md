@@ -1,4 +1,4 @@
-# MESSAGES
+# MESSAGE CLASS
 The program has many individual pieces (DEVICES) that have to communicate with each other. The Message class defines the form of these messages. A message is generated through a 'factory' call to `Message::future_Message(...)`.
 
 The message has a source and destination address ([TASK_NAME](https://github.com/DougF42/SkullDougery/wiki/Device-Drivers#task_name)), identifies the action to be taken (EVENT_*), and two signed integers for passing settings or values as needed.
@@ -14,11 +14,18 @@ The Message class is used to generate a message, which can then be sent.
 to its proper destination (i.e.:'device' class). It has the following fields:
 
 ### CONTENT:
-* [TASK_NAME](https://github.com/DougF42/SkullDougery/wiki/Device-Drivers#task_name) **destination**- this is an enum class defined in Message.h. It defines the name of the device that we should deliver this message to.
-* [TASK_NAME](https://github.com/DougF42/SkullDougery/wiki/Device-Drivers#task_name) **response**  - if a response is indicated (e.g.: Rotate - what position are you at?), then this is where the response will be sent.
-* int **event** - this defines what we want the device to do. Values less than 10 are reserved for the Sequencer - see Message.h (EVENT_ACTION_* macros). Values above 10 are available to be defined as needed by the driver itself.
-* int **val**  - this is defined by the definition of each specific 'event' (see above).
-* int **rate** - this is defined by the definition of each specific 'event' (see above).
+* [TASK_NAME](https://github.com/DougF42/SkullDougery/wiki/Device-Drivers#task_name) **destination**- This is an enum class defined in `Message.h`. It defines the name of the device that we should deliver this message to.
+* [TASK_NAME](https://github.com/DougF42/SkullDougery/wiki/Device-Drivers#task_name) **response**  - This is an enum class defined in `Message.h`. If a response is indicated (e.g.: Rotate - what position are you at?), then this is where the response will be sent.
+* int **event** - This defines what we want the device to do. See the [EVENTS](#EVENTS) section below.
+* int **val**  - The value we want to set or report. The meaning of this value is defined by the [Driver](https://github.com/DougF42/SkullDougery/wiki/Device-Drivers).
+* int **rate** - A second value we want to set or report. The meaning of this value is defined by the [Driver](https://github.com/DougF42/SkullDougery/wiki/Device-Drivers).
+
+### EVENTS:
+Events define what action should be taken when a given message is received. There are some pre-defined events in the 'Message' class which are identified by a number from 1 thru 10. In addition, each device driver can define its own events, using values greater than 10 - these will be documented in the *.h file for each driver. The pre-defined events in the Message class are:
+* EVENT_ACTION_NONE  (Deprecated - not implemented) This is sent to a driver to  means the driver was registered, and is now active.
+* EVENT_ACTION_REGISTERED  (Deprecated - not implemented) When sent means task is now registered. hutdown.
+* EVENT_ACTION_SHUTDOWN  (Deprecated - not implemented)  the device is being shut down.
+* EVENT_ACTION_SETVALUE  This indicates the device should set itself to a particular value.
 
 ### LIFETIME OF A MESSAGE:
 * When snd(_msg_) is called to send an event, the _msg_ is no longer available to the calling program - the Switchboard owns it (and its memory). (The switchboard will take care of freeing its memory-see below).

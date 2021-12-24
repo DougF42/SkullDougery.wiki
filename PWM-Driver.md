@@ -2,9 +2,9 @@
 
 This driver controls both eyes (**LED**'s) and the jaw (a **SERVO**). The eyes are driven with a 'fast' clock at LED_FREQ (set in config.h) (500 hz at last check). The servo is inherently designed for a 50 hz signal, and is driven with a 'slow' clock. Additional devices, both **LED**'s and **SERVOS**, could be added in the future.
 
-This class inherits the '`device`' base class, and defines a callback routine which is how the Switchboard will deliver messages to the driver.
+This class inherits the [Device](https://github.com/DougF42/SkullDougery/wiki/Device-Driver-Class)  base class, and defines a callback routine which is how the [SwitchBoard](https://github.com/DougF42/SkullDougery/wiki/Switchboard) will deliver messages to the driver.
 
-Since the only thing we need to do is set the duty cycle, this action is taken inside the callback routine.
+Since the only thing we need to do is set the duty cycle, this action is taken inside the `callback` routine.
 
 This driver serves two devices - the '**EYES**' and the '**JAW**'.
 

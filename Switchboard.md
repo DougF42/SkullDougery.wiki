@@ -5,6 +5,8 @@ The Switchboard class keeps track of what [Device Drivers](https://github.com/Do
 
 When a device driver starts up, it registers itself with the switchboard as handling messages for a given [TASK_NAME](https://github.com/DougF42/SkullDougery/wiki/Device-Drivers#task_name).
 
+The message itself is not queued or moved - a pointer to it is passed around. This minimizes the queue size and the processing time involved with copying a message.
+
 ### LIFETIME OF A MESSAGE:
 Messages are generated with the `Messages::future_Message`  message factory. This pointer is sent using the `SwitchBoard::snd(msg *ptr)` call. The message **immediately** becomes owned by the SwitchBoard. The sender must **not** reference any part of the message just sent. It will be deleted by the SwitchBoard after being delivered.
 

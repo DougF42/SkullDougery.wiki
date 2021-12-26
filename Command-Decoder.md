@@ -1,9 +1,8 @@
 # CommandDecoder class
-This class takes as input a stream of data containing commands, and (when an EOL is detected) interprets the embedded command, causes the command to occur, and returns an appropriate response that can be sent back to the source of the command. It is intended to be implemented once for each input channel (e.g.: UDP, Serial, etc). 
 
-Responses to commands are returned as a string thru the `postResponse` function (more on this in the [Reponses](#responses)  section below) 
+This is a base class for decoding and executing commands. The derived class typically implements a communication channel (e.g.: udp service) which provides a stream of characters representing commands. The derived class is responsible for reading the stream, and for sending a response to the command back to the source of the command, as appropriate for that channel. 
 
-Commands from a given source are interpreted sequentially - one must complete before the next is processed. 
+The derived class feeds a stream of characters representing commands to the `addToBuffer` function. When an EOL is detected, the command is interpreted, and if valid it is executed. Whether valid or not, the virtual function `postRepsonse` _(implemented by the derived class)_ is called to return an appropriate response/ The response is then delivered by the derived class.
 
 # General Format
 `<cmd> <param-List>... <eol>`
@@ -12,15 +11,16 @@ The format for these commands are based loosely on Unix shell commands - short c
 
 There is a maximum length to a command, determined by the size of the internal cmdBuf.
 
-**EOL** in a stream is determined By the presence of a CR or LF character, OR if a EOL flag is set when data is entered into the decoder.
+**EOL** in a stream is determined By the presence of a CR or LF character.
 
 Each command will be responsible for the arguments that it requires.
 
 # Delivering data to the command decoder.
-Stream of command text is fed into the command decoder through the `tokenize` function. The specified length must be the length of the string to decode _(an embedded NULL will generate an error)_.  In addition, if the endLineFlag parameter is TRUE, then the decoder will assume an EOL after the current buffer _(if an EOL also occurs in the string being submitted, BOTH EOL conditions will be recognized and processed)_.
+Stream of command text is fed into the command decoder through the `tokenize` function. The specified length must be the length of the string to decode _(an embedded NULL will generate an error)_.  
 
 # RESPONSES
-When a EOL condition is recognized, the command is fully processed (until then we are only adding characters to an internal buffer).  A response to the command _as a text message_ is returned thru the 'postRespose' callback function (which will be implemented by the caller). This response may be an error message from the decoder, error message from the command, or a success message. The 'errCode' argument helps the caller recognize the cause. 
+When a EOL condition is recognized, the command is processed (until then we are only adding characters to an internal buffer).  A response to the command _as a text message_ is returned thru the 'postRespose' callback function (which will be implemented by the caller). This response may be an error message from the decoder, error message from the command, or a success message. 
+The 'respcode' argument to the `postResponse` function identifies the nature of the response.
 
 
 

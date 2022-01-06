@@ -22,5 +22,31 @@ Stream of command text is fed into the command decoder through the `tokenize` fu
 When a EOL condition is recognized, the command is processed (until then we are only adding characters to an internal buffer).  A response to the command _as a text message_ is returned thru the 'postRespose' callback function (which will be implemented by the caller). This response may be an error message from the decoder, error message from the command, or a success message. 
 The 'respcode' argument to the `postResponse` function identifies the nature of the response.
 
+# COMMANDS:
+### General commands:
+* ? or help - prints a help message, listing all the commands.
+* show  - show all parameters in NVS.
+   
+### To control the player:
+* `STOP`  - the system will stop playing the current file, and effectively rewind it so that a subsequent `RUN` will play the file from the beginning.
+* `PAUSE` - the playback will be frozen, a subsequent  start will continue from that point in the file.
+* `RUN`   - start  the playback.
+
+### Settings
+   General format is  `SET <keyword> <value-to-set>`
+
+   value types are string (no spaces allowed!), integer, address (ipV4 address, in x.y.z.w format) or bool (we recognize any of  YES, NO, TRUE, FALSE, 1 or 0).
+
+   ALL text is decoded case-independent, although case is preserved for strings.
+
+   The actual 'key' is defined in the RmNvs.h file - it is the keyword shown by the 'show' command.
+The following keys can be set:
+* `ssid`    Text.    The ssid to use when we power up
+* `pass`    Text.    The password for the access point
+* `stamode` Bool.    If false, we become the access point. IF true, we connect to an access point.
+* `addr`    address. This is our ip address if `stamode`==false, or `dhcp` is false.
+* `mask`    address. The is the network mask for our network.
+* `cmdport` int      The network port we listen on for commmands.
+* `dhcp`    bool.    Use DHCP to get an address when `stamode` == true. If false, we use '`addr`'
 
 

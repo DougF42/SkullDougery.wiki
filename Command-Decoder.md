@@ -2,7 +2,7 @@
 
 This is a base class for decoding and executing commands. The derived class typically implements a communication channel (e.g.: udp service) which provides a stream of characters representing commands. The derived class is responsible for reading the stream, and for sending a response to the command back to the source of the command, as appropriate for that channel. 
 
-The derived class feeds a stream of characters representing commands to the `addToBuffer` function. When an EOL is detected, the command is interpreted, and if valid it is executed. Whether valid or not, the virtual function `postRepsonse` _(implemented by the derived class)_ is called to return an appropriate response/ The response is then delivered by the derived class.
+The derived class feeds a stream of characters (commands) to the `addToBuffer` function. When an [EOL](#EOL) is detected, the command is interpreted, and if valid it is executed. Whether valid or not, the virtual function `postRepsonse` _(implemented by the derived class)_ is called to return an appropriate response/ The response is then delivered by the derived class.
 
 # General Format
 `<cmd> <param-List>... <eol>`
@@ -32,7 +32,7 @@ The 'respcode' argument to the `postResponse` function identifies the nature of 
 * `PAUSE` - the playback will be frozen, a subsequent  start will continue from that point in the file.
 * `RUN`   - start  the playback.
 
-### Settings
+### Network Settings
    General format is  `SET <keyword> <value-to-set>`
 
    value types are string (no spaces allowed!), integer, address (ipV4 address, in x.y.z.w format) or bool (we recognize any of  YES, NO, TRUE, FALSE, 1 or 0).
@@ -41,12 +41,13 @@ The 'respcode' argument to the `postResponse` function identifies the nature of 
 
    The actual 'key' is defined in the RmNvs.h file - it is the keyword shown by the 'show' command.
 The following keys can be set:
-* `ssid`    Text.    The ssid to use when we power up
-* `pass`    Text.    The password for the access point
-* `stamode` Bool.    If false, we become the access point. IF true, we connect to an access point.
-* `addr`    address. This is our ip address if `stamode`==false, or `dhcp` is false.
-* `mask`    address. The is the network mask for our network.
-* `cmdport` int      The network port we listen on for commmands.
-* `dhcp`    bool.    Use DHCP to get an address when `stamode` == true. If false, we use '`addr`'
+* `ssid`    Text.    The ssid to use when we power up. Default `skulldougery`
+* `pass`    Text.    The password for the access point `password`
+* `stamode` Bool.    If `false`, we become a WiFi HUB (a.k.a: access point). If `true`, we connect to an access point. Default `false`
+* `addr`    address. This is **our** ip address if `stamode==false`, or `dhcp` is false. Default `192.168.4.1`.
+* `mask`    address. The is the network mask for our network. default `255.255.255.0`
+* `cmdport` int      The network port we listen on for commmands. Default `100`.
+* `dhcp`    bool.    Use DHCP to get an address when `stamode` == true. If false, we use '`addr`'. Default `true`
 
-
+### EOL
+EOL is currently indicated in either (or both?) of two ways. First, the decoder recognizes <CR> and/or <LF> as an End Of Line. Second, there is an explicit method call available to add a single EOL to the end of the current buffer.

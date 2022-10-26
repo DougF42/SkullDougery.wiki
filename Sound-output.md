@@ -1,6 +1,8 @@
-We read *.JP3 file from the FLASH, convert it to PCM data, which is then output (using the I2S module on the ESP32) to a MAX98357A class D amplifier chip.
+## SndPlayer class - audio driver
+This driver reads a .mp3 file from flash, and decodes it using the 'minimp3.h' library, downloaded from [github](https://github.com/lieff/minimp3). _(yes, the 'library' is in a single .h file!)_
 
-Output is I2S stereo at 8 khz bit rate.
+As each block is decoded, we convert it to stereo if needed. We also do some basic averaging to determine what eye and jaw movements are desired, and send appropriate commands to those modules via the switchboard.
+Output is sent to a MAX98357A class D amplifier chip via the I2S module on the ESP32.
 
 STRUCTURE:
 Our driver is the SndPlayer class. 
@@ -30,8 +32,5 @@ The pin-out is as follows (looking at component side of board with pins towards 
 * 6 Ground
 * 7 VIN  (MAX is 6V). We will drive from the 5v supply.
 
-### USAGE and CONFIGURATION of MAX983571 (for Skulldougery)
-* VIN and Ground:__  MAX is 6V. withmax output will be 1.6A - drive directly from power supply.
-* Digital inputs MAX:  Vdd+.3volts
 
 

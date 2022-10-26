@@ -25,18 +25,18 @@ The MAX983571 chip is used to amplify the output from Skulldougery to a level th
 It is mounted on a PC board (similar to Adafruit Product Id 3006) with an 7 pin in-line header for the digital inputs.
 These directly connect to corresponding pins on the chip:
 
-The pin-out is as follows (looking at component side of board with pins towards you):
-* 1 LRC (connect to ESP32 as the 'word select' pin)
-* 2 BCLK (Bit Clock - directly from ESP32)
-* 3 DIN  (Digital input - directly from ESP32)
-* 4 GAIN (Gain control)  leave unconnected - options are:
+The pin-out is as follows (looking at component side of board with pins towards you). (_see config.h for definitions of pin names)_
+* 1 LRC (connect to ESP32 as the 'word select' pin, I2S_SPEAKER_LEFT_RIGHT_CLOCK)
+* 2 BCLK (Bit Clock - directly from ESP32, I2S_SPEAKER_SERIAL_CLOCK)
+* 3 DIN  (Digital input - directly from ESP32, I2S_SPEAKER_SERIAL_DATA)
+* 4 GAIN (Gain control)  leave unconnected - options are: _(In the future may control this from analog output)_
 * * 15 Db is connect to ground thru 100k resistor
 * * 12 Db if connected to ground
 * * 9 Db if unconnected.
 * * 3 DB if connect to Vdd thru 100K resistor
-* 5 SU  The chip docs call this ~SD_MODE. Connect through 'large' resistor (>1Meg) to 5v Vdd. This selects stero input, mix to mono output. NOTE: The chip can be shut down by bringing this pin low!
+* 5 SU  The chip docs call this ~SD_MODE. Connect through 'large' resistor (>1Meg) to 5v Vdd. (This selects stero input, mix to mono output.) _NOTE: The chip can be shut down by bringing this pin low - do we want to control this from ESP32?_
 * 6 Ground
-* 7 VIN  (MAX is 6V). We will drive from the 5v supply.
+* 7 VIN  (MAX is 6V). We will drive from the raw 5v supply.
 
 
 

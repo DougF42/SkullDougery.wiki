@@ -1,12 +1,18 @@
-## SndPlayer class - audio driver
+## SndPlayer class - main 'player' and audio driver 
+This driver 'runs the show', which is based on reading an MP3 file and processing it:
+
+The driver accepts the following inputs, which are checked after each MP3 block is processed.
+* START - this will start the playback from the current position. If the file is not open, then we open the file (playback starts at the begining!)
+* PAUSE - this pauses the playback at the current position.
+* REWIND- this closes the file
+* SETVALUE - this is present to control the volume. Not currently implemented (though it could be using the [MAX983571](#MAX983571) chip
+
 This driver reads a .mp3 file from flash, and decodes it using the 'minimp3.h' library, downloaded from [github](https://github.com/lieff/minimp3). _(yes, the 'library' is in a single .h file!)_
 
-As each block is decoded, we convert it to stereo if needed. We also do some basic averaging to determine what eye and jaw movements are desired, and send appropriate commands to those modules via the switchboard.
+As each block of data is decoded, we convert it to stereo if needed. We also do some basic averaging to determine what eye and jaw movements are desired, and send appropriate commands to those modules via the switchboard.
+
 Output is sent to a MAX98357A class D amplifier chip via the I2S module on the ESP32.
 
-STRUCTURE:
-Our driver is the SndPlayer class. 
-* It reads an MP3 file from flash, and uses the 'minimp3.h' library (note: self contained - no .h file) to convert to PWM.
 * The MP3 converter combined with our driver can accept either stereo or mono. If mono, we copy the 1st channel to the 2nd to internally convert to a stereo signal.
 * As we are reading and converting, we check for the start/stop button.
 * 'startPlayerTask' instantiates an 'Output' derived class to output the PWM data thru the selected audio device (see USE_I2S macro in config.h)
